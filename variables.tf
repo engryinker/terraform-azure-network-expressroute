@@ -34,7 +34,7 @@ variable "express_route_circuits" {
     exr_circuit_tags                     = optional(map(string), null)
     lock                                 = optional(any, null)
     peering_location                     = optional(string, null)
-    allow_classic_operations             = optional(bool, null)
+    allow_classic_operations             = optional(bool, false)
     bandwidth_in_gbps                    = optional(number, null)
     diagnostic_settings                  = optional(any, null)
     role_assignments                     = optional(any, null)
