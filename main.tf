@@ -7,10 +7,10 @@ module "express_route_circuit" {
   version  = "0.3.3"
   for_each = var.express_route_circuits
 
-  name                                 = each.value.name
+  name                                 = local.express_route_circuits_names[each.key]
   location                             = var.location
   resource_group_name                  = var.resource_group_name
-  tags                                 = coalesce(each.value.tags, var.tags)
+  tags                                 = local.express_route_circuits_tags[each.key]
   enable_telemetry                     = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   sku                                  = each.value.sku
   authorization_key                    = each.value.authorization_key
